@@ -1,0 +1,108 @@
+# Data pipeline configuration. Every research run is defined by: code commit + this file + raw data.
+store_root: data_store          # git-ignored local Parquet store
+source: yahoo                   # yahoo (free, prototyping) | ibkr (needs TWS / IB Gateway)
+start: "1995-01-01"             # long history: each fit uses 10 years
+end: null                       # null = last completed NYSE session
+calendar: XNYS
+indices: []                     # fixed ETF universe: exactly extra_symbols, no index membership
+extra_symbols: [SPY, QQQ, IWM, EFA]   # SPY = primary test; the others = robustness (preregistration.md)
+cleaning:
+  max_ffill_sessions: 3         # only bridge gaps this short
+  outlier_window: 63            # ~3 months trailing for robust return scale
+  outlier_z: 10.0               # robust z-score that counts as extreme
+  outlier_min_abs_return: 0.10  # ...and at least a 10% log move
+  reversal_fraction: 0.7        # spike that gives back >=70% next day = bad tick
+  stale_run_sessions: 5
+  split_tolerance: 0.02
+  split_max_move: 0.15          # own move allowed on a vendor-reported split day
+  min_coverage: 0.97            # warning only; exclusion is point-in-time
+  adjustment_tolerance: 1.0e-4  # validation V10
+
+filters:
+  min_price: 10.0                      # D-02
+  min_median_dollar_volume: 50000000   # $50M/day trailing median (D-02)
+  liquidity_window: 63
+  min_history_sessions: 252
+  min_window_coverage: 0.95
+
+ibkr:
+  host: 127.0.0.1
+  port: 7497                    # 7497 TWS paper | 7496 TWS live | 4002/4001 Gateway
+  client_id: 17                 # distinct from the live trading client
+  max_requests_per_window: 300   # daily bars are soft-throttled; lower if TWS reports error 162
+  window_seconds: 600
+  request_timeout: 120
+  volume_multiplier: 1.0
+
+# ---------------------------------------------------------------------------------------
+# Trading, cost, risk and backtest parameters (shared by every strategy)
+# ---------------------------------------------------------------------------------------
+costs:                          # IBKR tiered US equities; verify current rates (D-15)
+  assumed_spread_bps: 1.0       # SPY / QQQ / IWM / EFA quoted spreads are ~1 bp or less
+  spread_model: flat
+  spread_reference_dollar_volume: 50000000
+  spread_max_multiple: 5.0
+  plan: tiered
+  slippage_bps: 1.0             # on $1M in the most liquid ETFs
+  borrow_rate_annual: 0.0025
+
+risk:                           # core risk manager; limits are % of strategy capital
+  # This strategy holds one ETF at up to 98% of equity, unhedged. The pairs limits (10% per
+  # position, 2% VaR, 10% drawdown flatten) would forbid that outright, so they are widened to
+  # what a fully invested index fund needs; each still guards against a runaway or broken model.
+  target_pair_daily_vol: 0.002  # unused (sizing is the regime weight)
+  max_pair_gross_pct: 1.0       # one position may be the whole book
+  max_adv_pct: 0.01
+  max_gross_leverage: 1.0       # never levered
+  max_net_exposure_pct: 1.0
+  var_confidence: 0.99
+  var_window: 500
+  max_var_pct_of_capital: 0.08  # a fully invested S&P 500 fund runs ~2-5% one-day 99% VaR
+  es_confidence: 0.975
+  max_es_pct_of_capital: 0.10
+  var_derisk_multiple: 1.5
+  max_stress_loss_pct: 0.60     # 2008-style replay on 98% equity is ~50%
+  pair_loss_limit_pct: 1.0      # off: exits are the model's decision, not a per-position stop
+  daily_loss_reduce_pct: 0.10   # crash-day circuit breaker
+  drawdown_reduce_pct: 0.30
+  drawdown_flatten_pct: 0.45    # catastrophe guard only (buy and hold fell ~55% in 2008-09)
+  drawdown_rebase_sessions: 21
+  on_strategy_error: halt
+  max_orders_per_bar: 10
+  max_order_pct_of_capital: 1.0 # one order can move the whole book in or out
+  max_missing_price_sessions: 3
+  max_rejections_per_day: 5
+  min_excess_liquidity_pct: 0.10
+  flatten_excess_liquidity_pct: 0.05
+  backtest_reset_after_sessions: 21
+
+backtest:
+  start: "2006-01-03"           # first session with 10 years of SPY history behind it
+  end: null
+  capital: 1000000.0
+  fill: limit                   # limit orders at the signal close, repriced if unfilled (quantcore engine)
+  limit_offset_bps: 0.0
+  limit_step_bps: 10.0
+  limit_max_reprices: 3
+  limit_on_expiry: market
+  limit_through_bps: 2.0
+  max_fill_delay: 5
+  benchmark: SPY
+  indices: []
+  out_dir: reports
+
+regime:                         # statistical jump model (docs/preregistration.md)
+  symbol: SPY
+  n_states: 2
+  jump_penalty: 50.0
+  halflives: [5, 10, 21]
+  train_sessions: 2520
+  refit_months: [1, 7]
+  inference_sessions: 252
+  feature_warmup: 150
+  n_init: 10
+  bull_weight: 1.0
+  bear_weight: 0.0
+  cash_buffer: 0.02
+  rebalance_band: 0.05
+  seed: 0
