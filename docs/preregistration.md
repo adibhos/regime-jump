@@ -69,3 +69,8 @@ Anything less is reported as "no reliable edge", with whatever partial evidence 
 ## Change log
 
 - 2026-12-04: initial version.
+- 2026-12-04 (after stage 1 of the pre-registered run had finished and chosen λ, before any stage-2 result
+  was seen): **supplementary analysis added**, `scripts/cash_rate_study.py`. It re-runs the chosen λ and buy
+  and hold on all four ETFs with cash earning the 3-month T-bill rate (FRED DTB3), using quantcore 0.2.0's
+  `backtest.cash_rate_file`. It is reported next to the main results. It changes no choice, test or success
+  criterion above: λ is not re-selected, and the verdict is decided on the 0% cash runs as written.

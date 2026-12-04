@@ -1,0 +1,31 @@
+{
+  "chosen_penalty": 25.0,
+  "dev_sharpe_by_penalty": {
+    "25.0": 0.739102443489533,
+    "50.0": 0.6430183539208132,
+    "100.0": 0.600438144290472
+  },
+  "null_runs": 100,
+  "null_pvalue": {
+    "full": 0.15841584158415842,
+    "dev": 0.07920792079207921,
+    "holdout": 0.6435643564356436
+  },
+  "null_median_sharpe": {
+    "full": 0.5021479881970945,
+    "dev": 0.4394691248911151,
+    "holdout": 0.5960122599215374
+  },
+  "bootstrap_sharpe": {
+    "p05": 0.34330304560438635,
+    "median": 0.6616820549747353,
+    "p95": 0.9882726328476781
+  },
+  "success_criteria": {
+    "holdout_sharpe_above_buy_and_hold": false,
+    "null_p_full_at_most_0.05": false,
+    "bootstrap_p05_above_zero": true
+  },
+  "all_criteria_met": false,
+  "runtime_seconds": null
+}

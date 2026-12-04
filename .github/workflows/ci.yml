@@ -25,7 +25,7 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
       - name: Install the shared core (pinned release of github.com/adibhos/quant-core)
-        run: pip install "quantcore[dev] @ git+https://github.com/adibhos/quant-core@v0.1.0"
+        run: pip install "quantcore[dev] @ git+https://github.com/adibhos/quant-core@v0.2.0"
       - name: Install
         run: pip install -e ".[dev]"
       - name: Lint (ruff)

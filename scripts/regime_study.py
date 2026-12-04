@@ -96,8 +96,12 @@ def main() -> int:
     ap.add_argument("--jobs", type=int, default=default_jobs())
     ap.add_argument("--null-runs", type=int, default=100)
     ap.add_argument("--out", type=Path, default=Path("docs/results"))
+    ap.add_argument("--summarize-only", action="store_true", help="recompute summary.json from saved runs")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S", stream=sys.stdout)
+    if args.summarize_only:
+        summarize(args.out)
+        return 0
     args.out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     base = load_config(args.config)
@@ -134,35 +138,43 @@ def main() -> int:
 
     null = pd.DataFrame([r for r in stage2 if r["model"] == "null"])
     others = [r for r in stage2 if r["model"] != "null"]
-    boot = bootstrap_paths(best["_daily"]["equity"].pct_change().dropna(), 5000, 21, seed=7)
-    dist = summarize_distribution(boot)
-    pvals = {p: permutation_pvalue(best[f"{p}_sharpe"], null[f"{p}_sharpe"]) for p in ("full", "dev", "holdout")}
     chart(args.out, best, hold, null, lam)
-
     strip = [{k: v for k, v in r.items() if not k.startswith("_")} for r in stage1 + others]
-    runs = pd.DataFrame(strip)
-    runs.to_csv(args.out / "runs.csv", index=False)
+    pd.DataFrame(strip).to_csv(args.out / "runs.csv", index=False)
     null.to_csv(args.out / "null_runs.csv", index=False)
     best["_daily"].to_csv(args.out / "daily_spy_chosen.csv")
     best["_formations"].to_csv(args.out / "fits_spy_chosen.csv", index=False)
+    summarize(args.out, runtime=time.time() - t0)
+    return 0
+
+
+def summarize(out: Path, runtime: float | None = None) -> dict:
+    """Tests 2-3 and the verdict, from the saved run files only (so a crash here costs no re-run)."""
+    runs, null = pd.read_csv(out / "runs.csv"), pd.read_csv(out / "null_runs.csv")
+    grid = runs[(runs["symbol"] == PRIMARY) & (runs["model"] == "jump") & (runs["fill"] == "limit")]
+    best = grid.loc[grid["dev_sharpe"].idxmax()]
+    hold = runs[(runs["symbol"] == PRIMARY) & (runs["model"] == "buy_and_hold")].iloc[0]
+    daily = pd.read_csv(out / "daily_spy_chosen.csv", index_col=0, parse_dates=True)
+    boot = bootstrap_paths(daily["equity"].pct_change().dropna(), 5000, 21, seed=7)
+    dist = summarize_distribution(boot)
+    pvals = {p: permutation_pvalue(best[f"{p}_sharpe"], null[f"{p}_sharpe"]) for p in ("full", "dev", "holdout")}
     verdict = {
         "holdout_sharpe_above_buy_and_hold": bool(best["holdout_sharpe"] > hold["holdout_sharpe"]),
         "null_p_full_at_most_0.05": bool(pvals["full"] <= 0.05),
         "bootstrap_p05_above_zero": bool(dist.at["sharpe", "p05"] > 0)}
     summary = {
-        "chosen_penalty": lam, "dev_sharpe_by_penalty": {r["penalty"]: r["dev_sharpe"] for r in grid},
+        "chosen_penalty": float(best["penalty"]),
+        "dev_sharpe_by_penalty": {float(r.penalty): r.dev_sharpe for r in grid.itertuples()},
         "null_runs": len(null), "null_pvalue": pvals,
         "null_median_sharpe": {p: float(null[f"{p}_sharpe"].median()) for p in ("full", "dev", "holdout")},
-        "bootstrap_sharpe": {"p05": dist.at["sharpe", "p05"], "p50": dist.at["sharpe", "p50"],
-                             "p95": dist.at["sharpe", "p95"]},
+        "bootstrap_sharpe": {k: float(dist.at["sharpe", k]) for k in ("p05", "median", "p95")},
         "success_criteria": verdict, "all_criteria_met": all(verdict.values()),
-        "runtime_seconds": time.time() - t0}
-    (args.out / "summary.json").write_text(json.dumps(summary, indent=2, default=float))
+        "runtime_seconds": runtime}
+    (out / "summary.json").write_text(json.dumps(summary, indent=2, default=float))
     cols = ["name", "full_sharpe", "dev_sharpe", "holdout_sharpe", "full_cagr", "full_max_drawdown",
             "time_invested", "switches_per_year", "passive_fill_share", "full_total_costs"]
-    log.info("done in %.0fs\n%s\n%s", time.time() - t0, runs[cols].round(3).to_string(), json.dumps(summary, indent=1,
-                                                                                                   default=float))
-    return 0
+    log.info("%s\n%s", runs[cols].round(3).to_string(), json.dumps(summary, indent=1, default=float))
+    return summary
 
 
 if __name__ == "__main__":

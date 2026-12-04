@@ -10,7 +10,7 @@ says "pending", the run either hasn't finished or wasn't written up yet. Its out
 `regime-jump/docs/results/` (`summary.json`, `runs.csv`, `null_runs.csv`, `regime_spy.png`), and its log is
 `regime_study.log` in the Windows temp folder.
 
-**Nothing has been pushed to GitHub tonight.** Everything below is local commits.
+**Nothing has been pushed to GitHub.** Everything below is local commits.
 
 ## The three repos (all under `Desktop/Finance/Code/`)
 
@@ -92,7 +92,35 @@ New in the core:
 
 ## Study results
 
-*Pending: filled in when `scripts/regime_study.py` finishes.*
+Completed 2026-12-04 (morning session). The overnight run had died in stage 2; it was re-run in full, and
+stage 1 reproduced exactly (λ = 25 chosen on dev Sharpe 0.739 / 0.643 / 0.600). Full write-up:
+[`docs/results.md`](docs/results.md).
+
+**Verdict: no reliable edge. One of the three pre-registered criteria is met.**
+
+| Criterion | Result | Met? |
+|---|---|---|
+| Holdout Sharpe above buy and hold | 0.50 vs 0.78 | No |
+| Null p-value ≤ 0.05 (full) | 0.16 | No |
+| Bootstrap 90% Sharpe interval above 0 | [0.34, 0.99] | Yes |
+
+- **Drawdown:** −15% vs −55% for buy and hold.
+- **Full-period Sharpe:** 0.665 vs 0.638.
+- **CAGR:** 6.1% vs 10.2%.
+- Market orders give the same result.
+- Buy and hold beats the model on QQQ, IWM and EFA (on QQQ the model wins the holdout only).
+- With cash earning T-bills (a logged supplement), SPY Sharpe rises to 0.73, but the holdout still trails.
+
+## Done in the morning session
+
+- **quant-core `v0.2.0`:** interest on cash (`backtest.cash_rate_annual` or `backtest.cash_rate_file`, e.g.
+  FRED DTB3). It is off by default, so the pairs results are unchanged. 58 core tests and 61 pairs tests pass.
+  - The pairs branch still pins `v0.1.0`; regime-jump now pins `v0.2.0`.
+- **regime-jump:**
+  - The study's final summary step crashed on a key name (`p50`). It is fixed, and
+    `--summarize-only` now rebuilds `summary.json` from the saved runs.
+  - `scripts/cash_rate_study.py` was added and logged in the pre-registration change log.
+  - `docs/results.md` was written.
 
 ## What you need to do (only you can)
 
@@ -104,16 +132,15 @@ New in the core:
 2. **Create two GitHub repos, `quant-core` and `regime-jump`, and pick their visibility.** If quant-core is
    private, the strategy repos' CI needs a token to install it.
 3. **Then push.** I can do this once you approve:
-   - quant-core `main` and tag `v0.1.0`;
+   - quant-core `main` and tags `v0.1.0`, `v0.2.0`;
    - regime-jump `main`;
    - pairs branches `overnight/backtester` (CI commit) and `overnight/use-quantcore`.
 4. **Merging into `main`** on the pairs repo still needs your OK.
 
 ## Suggested next steps
 
-- Write up the jump-model results as `docs/results.md`, plus a research note in the same format as the pairs
-  note.
-- **Add interest on cash to the core** (e.g. a `backtest.cash_rate` series from T-bill yields). Tonight's
-  regime results understate the strategy, because time in cash earns 0%.
+- Write a research note in the same format as the pairs note, from `docs/results.md`.
+- Consider an excess-return Sharpe option in the core, now that a cash rate exists.
 - **Add comparison models** (HMM, HSMM, and a jump-model/HSMM hybrid) as alternative inputs to the same
   strategy class, for a model comparison in the paper.
+  This needs a **new pre-registration and a new holdout**, because 2020+ on SPY has now been seen.
