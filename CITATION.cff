@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Regime timing with a statistical jump model"
+abstract: "Walk-forward test of a jump-model regime-timing strategy on equity ETFs, pre-registered, on the shared quantcore engine."
+authors:
+  - family-names: Hossain
+    given-names: Adib
+    affiliation: Independent
+repository-code: "https://github.com/adibhos/regime-jump"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-04"
+type: software
