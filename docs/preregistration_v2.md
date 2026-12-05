@@ -92,3 +92,30 @@ strategy (close-to-close, flat cost), not the engine's limit-order fills; the tr
 ## Change log
 
 - 2026-12-04: initial version.
+
+## Addendum A (2026-12-04, before any HMM run): Gaussian HMM comparison
+
+Written while the v2 jump-model study was still running and before any of its results were read; no HMM has
+been fitted to real data. It adds a comparison and changes nothing above.
+
+**Question.** Does the classic alternative, a two-state Gaussian hidden Markov model, do better or worse than
+the jump model in exactly the v2 protocol?
+
+**Design.** Identical to v2 (1,260-session window, monthly refit, the same features standardised on the
+training window, bull = the state with the higher mean training return, 98% in the ETF or cash, 5% band,
+limit orders, IBKR costs, T-bill cash, same start date per ETF), except the model:
+
+- `regimejump.hmm.GaussianHMM`: 2 states, full covariance with a 1e-3 ridge on the diagonal, fitted by EM
+  (Baum-Welch) from 10 k-means++ starts, the highest log-likelihood kept; at most 200 iterations, relative
+  tolerance 1e-6.
+- Daily state: the state with the higher **filtered** probability P(state today | features up to today),
+  from the forward pass over the trailing 252 sessions started at the fitted chain's stationary distribution.
+- **No cross-validation**: the HMM has no penalty; its persistence comes from the fitted transition matrix.
+  There is no other hyperparameter in the v2 grid to tune, so none is tuned.
+
+**Runs.** SPY (primary), QQQ, IWM, EFA; buy and hold from the v2 study; **30** random-timing null runs on SPY
+with the HMM's own fitted switching rates (30 rather than 100 for time; p resolution 1/31).
+
+**Reported.** The same table as v2 for HMM, jump model v2 and buy and hold; switches per year; the three v2
+success criteria applied to the HMM; and the HMM-minus-jump Sharpe difference with a 90% stationary-bootstrap
+interval (paired daily returns, 21-day mean block, 5,000 paths).

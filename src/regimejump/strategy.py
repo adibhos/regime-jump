@@ -21,6 +21,7 @@ from quantcore.strategies.base import BookView, MarketSnapshot, PositionTarget, 
 from .config import JumpConfig
 from .cv import choose_penalty_cached, load_rate
 from .features import Standardiser, regime_features
+from .hmm import GaussianHMM
 from .jump_model import JumpModel
 
 
@@ -61,7 +62,7 @@ class JumpRegimeStrategy(Strategy):
         if rc.cv:
             penalty, cv_info = self._cross_validate(snapshot)
         scaler = Standardiser.fit(f)
-        model = JumpModel(rc.n_states, penalty, rc.n_init, seed=rc.seed).fit(scaler.transform(f))
+        model = self._make_model(penalty).fit(scaler.transform(f))
         rr = r.reindex(f.index).to_numpy()
         means = [rr[model.train_states == k].mean() if (model.train_states == k).any() else -np.inf
                  for k in range(rc.n_states)]
@@ -91,6 +92,9 @@ class JumpRegimeStrategy(Strategy):
         info = {"cv_best": choice.best, "cv_overruled": choice.overruled, "cv_margin": choice.margin,
                 "cv_se": choice.se, **{f"cv_score_{lam:g}": means[lam] for lam in rc.cv_penalties}}
         return float(choice.chosen), info
+
+    def _make_model(self, penalty: float):
+        return JumpModel(self.rc.n_states, penalty, self.rc.n_init, seed=self.rc.seed)
 
     def _on_fit(self) -> None:
         """Hook for subclasses (the null uses it to learn the switching rates)."""
@@ -174,3 +178,31 @@ class BuyAndHoldStrategy(JumpRegimeStrategy):
     def on_bar(self, snapshot: MarketSnapshot, book: BookView) -> StrategyOutput:
         self.model = self.model or JumpModel()                # never fitted: just satisfies the guard
         return super().on_bar(snapshot, book)
+
+
+class HMMRegimeStrategy(JumpRegimeStrategy):
+    """Task 8 comparison: the same strategy with a two-state Gaussian HMM in place of the jump model.
+
+    Bull = the state with the higher mean training return; the daily state is the one with the higher
+    filtered probability over the trailing ``inference_sessions``. The HMM has no penalty, so ``cv`` must be
+    off (``jump_penalty`` is ignored).
+    """
+
+    name = "hmm_regime"
+
+    def __init__(self, cfg: JumpConfig):
+        if cfg.regime.cv:
+            raise ValueError("the HMM has no penalty to cross-validate: set regime.cv to false")
+        super().__init__(cfg)
+
+    def _make_model(self, penalty: float):
+        return GaussianHMM(self.rc.n_states, self.rc.n_init, seed=self.rc.seed)
+
+
+class RandomHMMStrategy(RandomRegimeStrategy):
+    """Null for the HMM: the HMM's own fitted switching rates, random timing."""
+
+    name = "random_hmm"
+
+    def _make_model(self, penalty: float):
+        return GaussianHMM(self.rc.n_states, self.rc.n_init, seed=self.rc.seed)
