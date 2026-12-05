@@ -24,6 +24,12 @@ same exposure (p = 0.16), and on the 2020+ holdout its Sharpe was 0.50 against 0
 
 ![SPY results](docs/results/regime_spy.png)
 
+**Version 2** ([write-up](docs/results_v2.md), pre-registered in
+[docs/preregistration_v2.md](docs/preregistration_v2.md)): λ chosen every month by purged, embargoed
+cross-validation on a 5-year window, from 2000, cash at T-bills. **Still no reliable edge (2 of 3 criteria).**
+Sharpe 0.55 vs 0.49 for buy and hold over 2000–2026 with a −23% maximum drawdown (vs −54%), but random timing
+with the same exposure does as well (p = 0.42), and v2 did worse than v1 on v1's own period.
+
 ## The model
 
 A statistical jump model (Nystrup et al. 2020; Aydınhan, Kolm, Mulvey and Shu 2024) is k-means clustering with

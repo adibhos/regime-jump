@@ -1,0 +1,103 @@
+{
+  "start": "2000-09-01",
+  "end": "2026-12-03",
+  "spy_v2_full_sharpe": 0.5447583235225348,
+  "spy_hold_full_sharpe": 0.48602915492727916,
+  "null_runs": 100,
+  "null_pvalue": {
+    "full": 0.4158415841584158,
+    "dev": 0.1782178217821782,
+    "holdout": 0.9405940594059405
+  },
+  "null_median_sharpe": {
+    "full": 0.5126456329110136,
+    "dev": 0.42150008167478703,
+    "holdout": 0.7501545808955323
+  },
+  "bootstrap_sharpe": {
+    "p05": 0.23910189198675122,
+    "median": 0.5431140807001982,
+    "p95": 0.8574771658163077
+  },
+  "lambda_choices": {
+    "SPY_v2": {
+      "months": 316,
+      "chosen": {
+        "50.0": 176,
+        "100.0": 105,
+        "10.0": 20,
+        "25.0": 15
+      },
+      "default_overruled": 140
+    },
+    "QQQ_v2": {
+      "months": 266,
+      "chosen": {
+        "50.0": 176,
+        "100.0": 40,
+        "10.0": 29,
+        "25.0": 21
+      },
+      "default_overruled": 90
+    },
+    "IWM_v2": {
+      "months": 251,
+      "chosen": {
+        "50.0": 124,
+        "100.0": 100,
+        "25.0": 15,
+        "10.0": 12
+      },
+      "default_overruled": 127
+    },
+    "EFA_v2": {
+      "months": 236,
+      "chosen": {
+        "50.0": 160,
+        "100.0": 51,
+        "25.0": 19,
+        "10.0": 6
+      },
+      "default_overruled": 76
+    }
+  },
+  "v1_vs_v2": {
+    "period": "2006-01-01 onward, 0% cash (v1's setting)",
+    "v1_lambda25_2520": {
+      "sharpe": 0.6645608424569237,
+      "cagr": 0.060795411049182624,
+      "ann_volatility": 0.09573610164272288,
+      "max_drawdown": -0.14757329339133318,
+      "total_return": 2.4293585480964497
+    },
+    "v2_cv": {
+      "sharpe": 0.5232876698140903,
+      "cagr": 0.05053021476388464,
+      "ann_volatility": 0.10473849826894206,
+      "max_drawdown": -0.2531103406474685,
+      "total_return": 1.799180269913419
+    },
+    "v1_2020_plus": {
+      "sharpe": 0.5030370196740719,
+      "cagr": 0.044984675561691834,
+      "ann_volatility": 0.09683839382127826,
+      "max_drawdown": -0.12403392145440084,
+      "total_return": 0.35479512785443323
+    },
+    "v2_2020_plus": {
+      "sharpe": 0.3168951416204267,
+      "cagr": 0.029022533065732548,
+      "ann_volatility": 0.10917598465629262,
+      "max_drawdown": -0.21174521638818333,
+      "total_return": 0.21826443644371585
+    }
+  },
+  "success_criteria": {
+    "full_sharpe_above_buy_and_hold": true,
+    "null_p_full_at_most_0.05": false,
+    "bootstrap_p05_above_zero": true
+  },
+  "all_criteria_met": false,
+  "runtime_seconds": 3991,
+  "note": "2020+ was v1's holdout and has been seen; it is not a fresh test."
+}
