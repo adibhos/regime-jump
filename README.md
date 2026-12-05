@@ -64,7 +64,7 @@ config/pipeline.yaml      ETFs, costs, widened single-asset risk limits (documen
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
-pip install "quantcore[dev] @ git+https://github.com/adibhos/quant-core@v0.2.0"
+pip install "quantcore[dev] @ git+https://github.com/adibhos/quant-core@v0.3.0"
 pip install -e ".[dev]"
 regimejump run                       # download + clean + validate SPY, QQQ, IWM, EFA since 1995 (core pipeline)
 pytest                               # model, no-look-ahead, synthetic regimes, null; no network
