@@ -17,7 +17,12 @@ the strategy and the study.
 
 ## Results
 
-See [docs/results.md](docs/results.md).
+**No reliable edge** ([full write-up](docs/results.md)). The pre-registered model (λ = 25, chosen on 2006–2019)
+meets 1 of 3 success criteria on SPY. It is a strong drawdown control (max drawdown −15% vs −55% for buy and
+hold, Sharpe 0.67 vs 0.64 over 2006–2026), but its timing is not distinguishable from random timing with the
+same exposure (p = 0.16), and on the 2020+ holdout its Sharpe was 0.50 against 0.78 for buy and hold.
+
+![SPY results](docs/results/regime_spy.png)
 
 ## The model
 
@@ -72,3 +77,7 @@ python scripts/regime_study.py       # the whole pre-registered study (~25 min o
 - Nystrup, P., Lindström, E., Madsen, H. (2020). Learning hidden Markov models with persistent states by penalizing jumps. *Expert Systems with Applications*, 150.
 - Shu, Y., Yu, C., Mulvey, J. M. (2024). Downside risk reduction using regime-switching signals: a statistical jump model approach. arXiv:2402.05272.
 - Politis, D., Romano, J. (1994). The stationary bootstrap. *Journal of the American Statistical Association*, 89(428).
+
+## Licence and citation
+
+MIT ([LICENSE](LICENSE)). To cite, see [CITATION.cff](CITATION.cff).
