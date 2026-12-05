@@ -1,0 +1,25 @@
+{
+  "start": "2000-09-01",
+  "end": "2026-12-03",
+  "hmm_full_sharpe": 0.5553747866326613,
+  "null_runs": 30,
+  "null_p": 0.3870967741935484,
+  "null_median_sharpe": 0.4911866306126016,
+  "bootstrap_sharpe": {
+    "p05": 0.24860848286934523,
+    "median": 0.5531760273516849,
+    "p95": 0.8613431349568483
+  },
+  "hold_full_sharpe": 0.48602915492727916,
+  "hmm_minus_jump": {
+    "actual": 0.010616463110126428,
+    "p05": -0.1996266350309291,
+    "p95": 0.22697214372432556
+  },
+  "success_criteria": {
+    "full_sharpe_above_buy_and_hold": true,
+    "null_p_full_at_most_0.05": false,
+    "bootstrap_p05_above_zero": true
+  },
+  "runtime_seconds": 6457
+}

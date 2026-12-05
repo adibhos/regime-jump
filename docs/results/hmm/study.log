@@ -1,0 +1,36 @@
+main runs 1069s
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_hmm -> FLATTEN: FLATTEN drawdown: 45.4% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_hmm reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_hmm -> FLATTEN: FLATTEN drawdown: 45.7% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_hmm reset by backtest
+nulls 6431s
+      name  full_sharpe  full_cagr  full_max_drawdown  time_invested  switches_per_year
+0  SPY_hmm        0.555      0.044             -0.247          0.565              8.245
+1  QQQ_hmm        0.707      0.073             -0.260          0.558              9.612
+2  IWM_hmm        0.317      0.031             -0.361          0.539              8.844
+3  EFA_hmm        0.118      0.007             -0.312          0.533              8.483
+{
+ "start": "2000-09-01",
+ "end": "2026-12-03",
+ "hmm_full_sharpe": 0.5553747866326613,
+ "null_runs": 30,
+ "null_p": 0.3870967741935484,
+ "null_median_sharpe": 0.4911866306126016,
+ "bootstrap_sharpe": {
+  "p05": 0.24860848286934523,
+  "median": 0.5531760273516849,
+  "p95": 0.8613431349568483
+ },
+ "hold_full_sharpe": 0.48602915492727916,
+ "hmm_minus_jump": {
+  "actual": 0.010616463110126428,
+  "p05": -0.1996266350309291,
+  "p95": 0.22697214372432556
+ },
+ "success_criteria": {
+  "full_sharpe_above_buy_and_hold": true,
+  "null_p_full_at_most_0.05": false,
+  "bootstrap_p05_above_zero": true
+ },
+ "runtime_seconds": 6457
+}

@@ -30,6 +30,10 @@ cross-validation on a 5-year window, from 2000, cash at T-bills. **Still no reli
 Sharpe 0.55 vs 0.49 for buy and hold over 2000–2026 with a −23% maximum drawdown (vs −54%), but random timing
 with the same exposure does as well (p = 0.42), and v2 did worse than v1 on v1's own period.
 
+**HMM comparison** (pre-registered addendum): a two-state Gaussian HMM in the same protocol has Sharpe 0.56,
+indistinguishable from the jump model (difference +0.01, 90% interval [−0.20, 0.23]) and from random timing
+(p = 0.39), while switching twice as often. Research note: [docs/research_note.pdf](docs/research_note.pdf).
+
 ## The model
 
 A statistical jump model (Nystrup et al. 2020; Aydınhan, Kolm, Mulvey and Shu 2024) is k-means clustering with
