@@ -13,7 +13,7 @@ run). Walk-forward backtests through the quantcore engine: limit-order fills, IB
 | Pre-registered criterion (SPY, 2000-09 → 2026-12, T-bill cash) | Result | Met? |
 |---|---|---|
 | Sharpe above buy and hold | 0.545 vs 0.486 | Yes |
-| Random-timing null p ≤ 0.05 (100 runs) | p = 0.42 (null median 0.51) | **No** |
+| Random-timing null p ≤ 0.05 (100 runs) | p = 0.42 (null median 0.52) | **No** |
 | Bootstrap 90% Sharpe interval above 0 | [0.24, 0.86] | Yes |
 
 v2 beat buy and hold on Sharpe over 26 years, but random timing with the same exposure and switching rate did
@@ -44,9 +44,9 @@ also did worse than version 1 on v1's own period.
 
 | Period | v2 | Null median | p |
 |---|---:|---:|---:|
-| Full | 0.545 | 0.513 | 0.42 |
+| Full | 0.545 | 0.518 | 0.42 |
 | 2000-09 → 2019 | 0.601 | 0.422 | 0.18 |
-| 2020+ | 0.388 | 0.750 | 0.94 |
+| 2020+ | 0.388 | 0.751 | 0.95 |
 
 Bootstrap (5,000 paths, 21-day mean block): Sharpe median 0.54, 90% interval [0.24, 0.86].
 
@@ -107,7 +107,7 @@ outputs: [`results/hmm/`](results/hmm/); script `scripts/hmm_study.py` (107 minu
 
 ![HMM vs jump model](results/hmm/hmm_vs_jump.png)
 
-- **Criteria:** Sharpe above buy and hold (met); random-timing p = 0.39, null median 0.49 (not met, 30 runs);
+- **Criteria:** Sharpe above buy and hold (met); random-timing p = 0.39, null median 0.51 (not met, 30 runs);
   bootstrap 90% interval [0.25, 0.86] (met).
 - **HMM minus jump model:** Sharpe +0.01, 90% paired-bootstrap interval [−0.20, 0.23]. No detectable
   difference.
@@ -127,9 +127,13 @@ outputs: [`results/hmm/`](results/hmm/); script `scripts/hmm_study.py` (107 minu
 
 ## Not checked
 
-- **Sharpe ratios are on raw daily returns** (the engine's default), not in excess of T-bills; the CV score
+- **Sharpe ratios are on raw daily returns** (the engine's default and the pre-registered statistic); the CV score
   inside each window did use excess returns. With cash earning T-bills, raw Sharpe flatters the strategy that
-  holds more cash; the 0%-cash run is the check.
+  holds more cash. **Checked after the run** (`scripts/excess_sharpe.py`, `results/excess_sharpe.csv`, DTB3 known
+  the day before, Act/360): on returns in excess of T-bills the v2 jump model's Sharpe is 0.36 against 0.38 for
+  buy and hold, so the one criterion v2 met ("Sharpe above buy and hold", 0.55 against 0.49 on raw returns)
+  would not be met on excess returns. The HMM falls to 0.33 and v1's chosen run to 0.48. The verdicts stay on
+  the pre-registered statistic, but the reading is that the timing models do not beat buy and hold.
 - **The 45% drawdown guard applies to buy and hold and to the null runs** (as in v1): the log shows buy-and-hold runs
   hold and many random-timing runs flattened in 2008–09 and re-entering after the reset. This makes buy and
   hold look slightly worse and so favours the model. The model itself never reached the guard.

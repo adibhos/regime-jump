@@ -7,12 +7,12 @@
   "null_pvalue": {
     "full": 0.4158415841584158,
     "dev": 0.1782178217821782,
-    "holdout": 0.9405940594059405
+    "holdout": 0.9504950495049505
   },
   "null_median_sharpe": {
-    "full": 0.5126456329110136,
+    "full": 0.5176299859046964,
     "dev": 0.42150008167478703,
-    "holdout": 0.7501545808955323
+    "holdout": 0.7506473099226945
   },
   "bootstrap_sharpe": {
     "p05": 0.23910189198675122,
@@ -98,6 +98,6 @@
     "bootstrap_p05_above_zero": true
   },
   "all_criteria_met": false,
-  "runtime_seconds": 3991,
+  "runtime_seconds": 2104,
   "note": "2020+ was v1's holdout and has been seen; it is not a fresh test."
 }

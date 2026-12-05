@@ -7,14 +7,14 @@
   },
   "null_runs": 100,
   "null_pvalue": {
-    "full": 0.15841584158415842,
+    "full": 0.16831683168316833,
     "dev": 0.07920792079207921,
     "holdout": 0.6435643564356436
   },
   "null_median_sharpe": {
     "full": 0.5021479881970945,
     "dev": 0.4394691248911151,
-    "holdout": 0.5960122599215374
+    "holdout": 0.5984217878031406
   },
   "bootstrap_sharpe": {
     "p05": 0.34330304560438635,
@@ -27,5 +27,5 @@
     "bootstrap_p05_above_zero": true
   },
   "all_criteria_met": false,
-  "runtime_seconds": null
+  "runtime_seconds": 1255.4129016399384
 }

@@ -12,7 +12,7 @@ One of the three pre-registered success criteria holds for the chosen model on S
 | Criterion | Result | Met? |
 |---|---|---|
 | Holdout (2020+) Sharpe above buy and hold | 0.50 vs 0.78 | **No** |
-| Random-timing null p-value ≤ 0.05, full period | p = 0.16 (100 runs) | **No** |
+| Random-timing null p-value ≤ 0.05, full period | p = 0.17 (100 runs) | **No** |
 | Bootstrap 90% Sharpe interval above 0 | [0.34, 0.99] | Yes |
 
 The strategy is a good **drawdown** control (max drawdown −15% vs −55% for buy and hold), but its timing is not
@@ -53,9 +53,9 @@ fitted switching rates.
 
 | Period | Jump model | Null median | p-value |
 |---|---|---|---|
-| Full | 0.665 | 0.502 | 0.158 |
+| Full | 0.665 | 0.502 | 0.168 |
 | Development | 0.739 | 0.439 | 0.079 |
-| Holdout | 0.503 | 0.596 | 0.644 |
+| Holdout | 0.503 | 0.598 | 0.644 |
 
 Development comes close to significance, but the holdout is worse than the median random timer.
 
@@ -74,7 +74,7 @@ Limit orders save about a fifth of costs, but the result does not depend on the 
 | ETF | Jump Sharpe | Hold Sharpe | Jump holdout | Hold holdout | Jump max DD | Hold max DD |
 |---|---|---|---|---|---|---|
 | QQQ | 0.679 | 0.916 | 0.834 | 0.798 | −22% | −34% |
-| IWM | 0.268 | 0.525 | 0.300 | 0.468 | −24% | −40% |
+| IWM | 0.268 | 0.526 | 0.300 | 0.468 | −24% | −40% |
 | EFA | 0.127 | 0.523 | 0.032 | 0.520 | −30% | −33% |
 
 Buy and hold wins on full-period Sharpe everywhere. On QQQ the model edges ahead in the holdout only.

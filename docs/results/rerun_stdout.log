@@ -1,0 +1,119 @@
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH buy_and_hold -> FLATTEN: FLATTEN drawdown: 45.6% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch buy_and_hold reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH buy_and_hold -> FLATTEN: FLATTEN drawdown: 46.5% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch buy_and_hold reset by backtest
+02:37:28 stage 1 (128s): dev Sharpe by lambda {25.0: 0.739, 50.0: 0.643, 100.0: 0.6} -> chosen 25
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 45.7% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 45.3% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 46.3% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 47.9% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 46.6% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 47.1% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 45.8% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 47.1% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 45.8% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 48.5% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 47.2% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 48.1% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 46.8% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 46.5% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 45.2% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 46.4% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 45.7% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 47.7% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 46.4% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 45.8% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 46.7% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 47.8% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 46.5% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 45.1% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 45.9% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 46.0% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 46.8% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 45.4% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 46.9% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 45.6% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 45.6% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 46.6% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 45.3% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 46.1% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+CRITICAL:quantcore.risk.killswitch:KILL SWITCH random_regime -> FLATTEN: FLATTEN drawdown: 47.0% from high-water mark
+WARNING:quantcore.risk.killswitch:kill switch random_regime reset by backtest
+02:56:14 stage 2 done (1254s)
+02:56:25                name  full_sharpe  dev_sharpe  holdout_sharpe  full_cagr  full_max_drawdown  time_invested  switches_per_year  passive_fill_share  full_total_costs
+0       SPY_jump_25        0.665       0.739           0.503      0.061             -0.148          0.645              5.554               0.302         35547.689
+1       SPY_jump_50        0.582       0.643           0.455      0.056             -0.196          0.690              3.352               0.371         17142.501
+2      SPY_jump_100        0.534       0.600           0.395      0.053             -0.198          0.718              2.107               0.318         11559.103
+3          SPY_hold        0.638       0.559           0.781      0.102             -0.546          0.992              0.096               0.375           571.491
+4   SPY_jump_market        0.650       0.714           0.509      0.059             -0.151          0.645              5.554               0.000         44875.243
+5          QQQ_jump        0.679       0.559           0.834      0.080             -0.223          0.653              5.154               0.307         26879.869
+6          QQQ_hold        0.916       1.055           0.798      0.176             -0.338          1.000              0.059               0.000           299.515
+7          IWM_jump        0.268       0.241           0.300      0.027             -0.244          0.661              5.299               0.333         15870.562
+8          IWM_hold        0.526       0.603           0.469      0.093             -0.398          1.000              0.063               0.500           264.687
+9          EFA_jump        0.127       0.203           0.032      0.008             -0.296          0.675              5.204               0.355         16809.043
+10         EFA_hold        0.523       0.530           0.520      0.074             -0.332          1.000              0.068               0.500           368.206
+{
+ "chosen_penalty": 25.0,
+ "dev_sharpe_by_penalty": {
+  "25.0": 0.739102443489533,
+  "50.0": 0.6430183539208132,
+  "100.0": 0.600438144290472
+ },
+ "null_runs": 100,
+ "null_pvalue": {
+  "full": 0.16831683168316833,
+  "dev": 0.07920792079207921,
+  "holdout": 0.6435643564356436
+ },
+ "null_median_sharpe": {
+  "full": 0.5021479881970945,
+  "dev": 0.4394691248911151,
+  "holdout": 0.5984217878031406
+ },
+ "bootstrap_sharpe": {
+  "p05": 0.34330304560438635,
+  "median": 0.6616820549747353,
+  "p95": 0.9882726328476781
+ },
+ "success_criteria": {
+  "holdout_sharpe_above_buy_and_hold": false,
+  "null_p_full_at_most_0.05": false,
+  "bootstrap_p05_above_zero": true
+ },
+ "all_criteria_met": false,
+ "runtime_seconds": 1255.4129016399384
+}

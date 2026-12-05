@@ -13,12 +13,13 @@ before any run:
 
 - **Version 1** fixed the jump penalty λ on 2006–2019 and held out 2020 onward. The model cut SPY's maximum
   drawdown from −55% to −15% at a similar Sharpe ratio (0.67 vs 0.64), but its timing was not
-  distinguishable from random timing with the same exposure (p = 0.16), and it trailed buy and hold after 2020
+  distinguishable from random timing with the same exposure (p = 0.17), and it trailed buy and hold after 2020
   (Sharpe 0.50 vs 0.78). **One of three success criteria met.**
 - **Version 2** chose λ every month by purged, embargoed cross-validation inside a 5-year window, from 2000.
   Over 2000–2026 it beat buy and hold on Sharpe (0.55 vs 0.49) with less than half the drawdown, but random
   timing with the same exposure did as well (p = 0.42), and it did worse than version 1 on version 1's period.
-  **Two of three criteria met.**
+  **Two of three criteria met**, but on returns in excess of T-bills (computed afterwards) its Sharpe is 0.36
+  against 0.38 for buy and hold.
 - **A Gaussian hidden Markov model** in the same version-2 protocol: Sharpe 0.56, indistinguishable from the jump model (difference +0.01, 90% interval −0.20 to 0.23) and from random timing (p = 0.39), while switching twice as often. **Two of three criteria met.**
 
 The model is a credible drawdown control and not a source of excess return.
@@ -86,7 +87,7 @@ commissions, 1 bp spread, 1 bp slippage. $1M starting capital.
 | Maximum drawdown | −14.8% | −54.6% |
 | Time invested | 65% | 99% |
 
-- **Random timing:** p = 0.16 over the full period, 0.08 in development, 0.64 in the holdout (null median
+- **Random timing:** p = 0.17 over the full period, 0.08 in development, 0.64 in the holdout (null median
   Sharpe 0.50, 0.44 and 0.60).
 - **Bootstrap:** 90% Sharpe interval [0.34, 0.99], the only criterion met.
 - The development lead came almost entirely from sitting out 2008–09. After 2020 the model was repeatedly in
@@ -127,7 +128,7 @@ run, with one caveat stated up front: the 2020+ data had already been seen in ve
 
 ![Version 2 on SPY: equity, the λ chosen each month, and the random-timing null](results/v2/regime_spy_v2.png)
 
-- **Criteria:** Sharpe above buy and hold (met); random-timing p = 0.42 against a null median of 0.51 (not
+- **Criteria:** Sharpe above buy and hold (met); random-timing p = 0.42 against a null median of 0.52 (not
   met); bootstrap 90% interval [0.24, 0.86] (met). With cash at 0%, the Sharpe lead disappears (0.48 vs 0.48).
 - **Choices:** the default λ = 50 was kept in 176 of 316 months; when overruled, CV mostly chose λ = 100,
   more persistence, the opposite of version 1's λ = 25. The choice flips often from month to month, a sign that
@@ -184,8 +185,11 @@ match.
   its peak and lets it back in after a reset. SPY buy and hold hit this in November 2008 and in early 2009, as
   did many random-timing runs; the timing models never did. This makes buy and hold look slightly *worse*, so
   it favours the timing strategy.
-- **Sharpe ratios are on raw daily returns**, not excess returns (the backtester's default). With cash earning
-  T-bills that flatters the strategy that holds more cash; the 0%-cash runs are the check.
+- **Sharpe ratios are on raw daily returns**, not excess returns (the backtester's default and the
+  pre-registered statistic). With cash earning T-bills that flatters the strategy that holds more cash. On
+  returns in excess of T-bills (computed after the runs, `results/excess_sharpe.csv`) the version-2 model's
+  Sharpe is 0.36 against 0.38 for buy and hold, so its one met criterion, a higher Sharpe than buy and hold,
+  would not hold on excess returns. The HMM's is 0.33.
 - **Passive limit fills are optimistic on daily bars** (queue position and adverse selection are not modelled);
   version 1's market-order run shows the conclusions do not depend on them.
 - **The features and the ETF list were chosen before version 1** and are not tuned; version 2's 2020+ results

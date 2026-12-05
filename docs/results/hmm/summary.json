@@ -4,7 +4,7 @@
   "hmm_full_sharpe": 0.5553747866326613,
   "null_runs": 30,
   "null_p": 0.3870967741935484,
-  "null_median_sharpe": 0.4911866306126016,
+  "null_median_sharpe": 0.5091641035909391,
   "bootstrap_sharpe": {
     "p05": 0.24860848286934523,
     "median": 0.5531760273516849,
@@ -21,5 +21,5 @@
     "null_p_full_at_most_0.05": false,
     "bootstrap_p05_above_zero": true
   },
-  "runtime_seconds": 6457
+  "runtime_seconds": 2677
 }

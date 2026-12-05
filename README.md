@@ -20,7 +20,7 @@ the strategy and the study.
 **No reliable edge** ([full write-up](docs/results.md)). The pre-registered model (λ = 25, chosen on 2006–2019)
 meets 1 of 3 success criteria on SPY. It is a strong drawdown control (max drawdown −15% vs −55% for buy and
 hold, Sharpe 0.67 vs 0.64 over 2006–2026), but its timing is not distinguishable from random timing with the
-same exposure (p = 0.16), and on the 2020+ holdout its Sharpe was 0.50 against 0.78 for buy and hold.
+same exposure (p = 0.17), and on the 2020+ holdout its Sharpe was 0.50 against 0.78 for buy and hold.
 
 ![SPY results](docs/results/regime_spy.png)
 
@@ -28,7 +28,8 @@ same exposure (p = 0.16), and on the 2020+ holdout its Sharpe was 0.50 against 0
 [docs/preregistration_v2.md](docs/preregistration_v2.md)): λ chosen every month by purged, embargoed
 cross-validation on a 5-year window, from 2000, cash at T-bills. **Still no reliable edge (2 of 3 criteria).**
 Sharpe 0.55 vs 0.49 for buy and hold over 2000–2026 with a −23% maximum drawdown (vs −54%), but random timing
-with the same exposure does as well (p = 0.42), and v2 did worse than v1 on v1's own period.
+with the same exposure does as well (p = 0.42), and v2 did worse than v1 on v1's own period. On returns in
+excess of T-bills (a secondary check) the Sharpe is 0.36 against 0.38 for buy and hold: no better.
 
 **HMM comparison** (pre-registered addendum): a two-state Gaussian HMM in the same protocol has Sharpe 0.56,
 indistinguishable from the jump model (difference +0.01, 90% interval [−0.20, 0.23]) and from random timing

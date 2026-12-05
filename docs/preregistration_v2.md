@@ -93,6 +93,13 @@ strategy (close-to-close, flat cost), not the engine's limit-order fills; the tr
 
 - 2026-12-04: initial version.
 
+- 2026-12-05 (code review, plan task 13): two bugs in quantcore fixed in v0.4.1 and every study re-run with
+  nothing else changed. (1) Daily-loss and per-position loss limits were fractions of starting capital, not of
+  equity. (2) The large-move data-quality flag looked at the next day's price (hindsight). Neither touches the
+  jump model or the chosen λ; the strategy's equity curves are identical to the last cent. Only results that
+  depend on other runs moved: the random-timing null (full-period p 0.158 → 0.168, holdout null median 0.596 →
+  0.598) and IWM buy and hold (Sharpe 0.525 → 0.526). v2: full-period null median 0.513 → 0.518, 2020+ null p 0.94 → 0.95; HMM addendum: null median 0.491 → 0.509 (p unchanged at 0.39). No verdict changes.
+
 ## Addendum A (2026-12-04, before any HMM run): Gaussian HMM comparison
 
 Written while the v2 jump-model study was still running and before any of its results were read; no HMM has

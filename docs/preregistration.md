@@ -74,3 +74,10 @@ Anything less is reported as "no reliable edge", with whatever partial evidence 
   and hold on all four ETFs with cash earning the 3-month T-bill rate (FRED DTB3), using quantcore 0.2.0's
   `backtest.cash_rate_file`. It is reported next to the main results. It changes no choice, test or success
   criterion above: λ is not re-selected, and the verdict is decided on the 0% cash runs as written.
+
+- 2026-12-05 (code review, plan task 13): two bugs in quantcore fixed in v0.4.1 and every study re-run with
+  nothing else changed. (1) Daily-loss and per-position loss limits were fractions of starting capital, not of
+  equity. (2) The large-move data-quality flag looked at the next day's price (hindsight). Neither touches the
+  jump model or the chosen λ; the strategy's equity curves are identical to the last cent. Only results that
+  depend on other runs moved: the random-timing null (full-period p 0.158 → 0.168, holdout null median 0.596 →
+  0.598) and IWM buy and hold (Sharpe 0.525 → 0.526). No verdict changes.
