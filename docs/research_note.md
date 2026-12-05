@@ -42,7 +42,7 @@ clipped at ±4.
 
 **Jump model.** Find the state sequence s and centroids μ that minimise
 
-  Σ_t ½‖x_t − μ_{s_t}‖² + λ · Σ_t 1[s_t ≠ s_{t−1}]
+  Σ_t ½||x_t − μ_{s_t}||² + λ · Σ_t 1[s_t ≠ s_{t−1}]
 
 by alternating an exact dynamic programme over sequences (Viterbi) with centroid updates, from 10 random
 starts. λ = 0 is k-means; larger λ buys persistence, since a switch has to be worth λ of fit. Nothing is
@@ -67,7 +67,7 @@ commissions, 1 bp spread, 1 bp slippage. $1M starting capital.
 
 ## 3. Version 1: λ chosen once
 
-**Protocol.** 10-year training window, re-fitted every six months; λ ∈ {25, 50, 100} chosen on SPY over
+**Protocol.** 10-year training window, re-fitted every six months; λ in {25, 50, 100} chosen on SPY over
 2006–2019 by Sharpe; 2020 onward held out; cash at 0%.
 
 | λ | Sharpe 2006–19 | Sharpe 2020+ | Switches / year |
@@ -92,7 +92,7 @@ commissions, 1 bp spread, 1 bp slippage. $1M starting capital.
 - The development lead came almost entirely from sitting out 2008–09. After 2020 the model was repeatedly in
   cash for sharp rebounds (2020, 2022–23).
 - On QQQ, IWM and EFA with SPY's λ, buy and hold had the higher full-period Sharpe every time.
-- Next-open market orders instead of limit orders changed the Sharpe ratio by 0.015.
+- Next-open market orders instead of limit orders changed the Sharpe ratio by 0.014 (0.665 vs 0.650).
 
 ## 4. Version 2: λ cross-validated every month
 
@@ -104,7 +104,7 @@ run, with one caveat stated up front: the 2020+ data had already been seen in ve
 
 - 5-year training window (1,260 sessions), re-fitted on the first session of **every month**. The first SPY
   month with enough history is September 2000, so version 2 also covers the 2000–02 bear market.
-- λ ∈ {10, 25, 50, 100}, default 50, chosen by **5-fold blocked cross-validation** on the training window.
+- λ in {10, 25, 50, 100}, default 50, chosen by **5-fold blocked cross-validation** on the training window.
   Each one-year block is held out in turn; training days within 21 sessions of it on either side are dropped
   (purging and embargo, López de Prado 2018). The training data on either side of the gap share centroids, and
   no jump penalty is charged across the gap.
@@ -153,7 +153,7 @@ cross-validate. The comparison was added to the version-2 protocol and committed
 with a small ridge, 10 starts). The daily state is the one with the higher *filtered* probability, using
 features up to that day only. 30 random-timing runs.
 
-| SPY 2000-09 → 2026-12 | Gaussian HMM | Jump model v2 | Buy and hold |
+| SPY 2000-09 to 2026-12 | Gaussian HMM | Jump model v2 | Buy and hold |
 |---|---:|---:|---:|
 | Sharpe | **0.56** | 0.55 | 0.49 |
 | Sharpe 2000–2019 | 0.54 | 0.60 | 0.37 |
