@@ -44,8 +44,39 @@ def _forward(cost: np.ndarray, penalty: float) -> tuple[np.ndarray, np.ndarray]:
     return value, back
 
 
+def _viterbi2(cost: np.ndarray, penalty: float) -> np.ndarray:
+    """Two-state Viterbi on plain floats (the hot loop of every fit), identical to the general one.
+
+    With d = value(1) - value(0), the forward pass is d_t = gap_t + clip(d_{t-1}, -penalty, penalty),
+    and the best predecessor of state 0 is 1 iff d_{t-1} < -penalty, of state 1 is 0 iff d_{t-1} >= penalty
+    (ties resolved toward state 0, as ``argmin`` does).
+    """
+    gap = (cost[:, 1] - cost[:, 0]).tolist()
+    n = len(gap)
+    lo, hi = -penalty, penalty
+    from0 = [False] * n          # state 0 at t came from state 1
+    from1 = [False] * n          # state 1 at t came from state 0
+    d = gap[0]
+    for t in range(1, n):
+        from0[t] = d < lo
+        from1[t] = d >= hi
+        d = gap[t] + (lo if d < lo else hi if d > hi else d)
+    states = np.empty(n, dtype=np.int64)
+    s = 1 if d < 0 else 0
+    states[-1] = s
+    for t in range(n - 1, 0, -1):
+        if s == 0:
+            s = 1 if from0[t] else 0
+        else:
+            s = 0 if from1[t] else 1
+        states[t - 1] = s
+    return states
+
+
 def viterbi(cost: np.ndarray, penalty: float) -> np.ndarray:
     """Exact minimiser of sum cost[t, s_t] + penalty * #switches (smoothed: uses the whole sample)."""
+    if cost.shape[1] == 2 and len(cost):
+        return _viterbi2(cost, penalty)
     value, back = _forward(cost, penalty)
     states = np.empty(len(cost), dtype=np.int64)
     states[-1] = int(value[-1].argmin())
@@ -74,25 +105,36 @@ class JumpModel:
     objective: float = np.inf
     train_states: np.ndarray | None = field(default=None, repr=False)
 
-    def fit(self, x: np.ndarray) -> JumpModel:
+    def fit(self, x: np.ndarray, segments: list[np.ndarray] | None = None) -> JumpModel:
+        """Fit on the rows of ``x``. ``segments`` (row-position arrays, each contiguous in time) splits
+        the sample where days were removed, e.g. a cross-validation block: the pieces share centroids,
+        each gets its own best path, and no jump penalty is charged across a seam."""
         x = np.asarray(x, dtype=float)
         if len(x) < 2 * self.n_states:
             raise ValueError("not enough observations to fit")
+        if segments is None:
+            segments = [np.arange(len(x))]
+        order = np.concatenate(segments)
+        if len(order) != len(x) or not np.array_equal(np.sort(order), np.arange(len(x))):
+            raise ValueError("segments must cover every row of x exactly once")
         rng = np.random.default_rng(self.seed)
         best = (np.inf, None, None)
         for _ in range(self.n_init):
             mu = _kmeanspp(x, self.n_states, rng)
             states = None
             for _ in range(self.max_iter):
-                new = viterbi(_sq_dist(x, mu), self.penalty)
+                cost = _sq_dist(x, mu)
+                new = np.empty(len(x), dtype=np.int64)
+                for seg in segments:
+                    new[seg] = viterbi(cost[seg], self.penalty)
                 if states is not None and np.array_equal(new, states):
                     break
                 states = new
                 for j in range(self.n_states):
                     if (states == j).any():
                         mu[j] = x[states == j].mean(axis=0)
-            obj = float(_sq_dist(x, mu)[np.arange(len(x)), states].sum()
-                        + self.penalty * np.count_nonzero(np.diff(states)))
+            switches = sum(np.count_nonzero(np.diff(states[seg])) for seg in segments)
+            obj = float(_sq_dist(x, mu)[np.arange(len(x)), states].sum() + self.penalty * switches)
             if obj < best[0]:
                 best = (obj, mu.copy(), states.copy())
         self.objective, self.centroids, self.train_states = best
@@ -108,3 +150,27 @@ class JumpModel:
     def smoothed_states(self, x: np.ndarray) -> np.ndarray:
         """Best full-sample path. Uses future data: for describing history only, never for trading."""
         return viterbi(_sq_dist(np.asarray(x, dtype=float), self.centroids), self.penalty)
+
+    def online_states_windowed(self, x: np.ndarray, window: int) -> np.ndarray:
+        """For every t, the online state from a path that starts ``window`` rows back (at most).
+
+        Equal to ``online_states(x[t - window + 1 : t + 1])[-1]`` for each t, which is how the strategy
+        infers the state day by day, but computed for all t at once. Two states only: the forward
+        recursion reduces to the cost gap d_t = (c1 - c0)_t + clip(d_{t-1}, -lambda, lambda), state 1 iff
+        d_t < 0 (ties go to state 0, as ``argmin`` does).
+        """
+        if self.centroids is None:
+            raise RuntimeError("fit the model first")
+        if self.n_states != 2:
+            raise ValueError("the windowed fast path needs exactly two states")
+        cost = _sq_dist(np.asarray(x, dtype=float), self.centroids)
+        gap = cost[:, 1] - cost[:, 0]
+        n = len(gap)
+        t = np.arange(n)
+        start = np.maximum(t - window + 1, 0)
+        d = gap[start].copy()
+        for step in range(1, window):
+            pos = start + step
+            live = pos <= t
+            d = np.where(live, gap[np.minimum(pos, n - 1)] + np.clip(d, -self.penalty, self.penalty), d)
+        return (d < 0).astype(np.int64)

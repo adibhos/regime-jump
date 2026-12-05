@@ -19,6 +19,7 @@ import pandas as pd
 from quantcore.strategies.base import BookView, MarketSnapshot, PositionTarget, Strategy, StrategyOutput
 
 from .config import JumpConfig
+from .cv import choose_penalty_cached, load_rate
 from .features import Standardiser, regime_features
 from .jump_model import JumpModel
 
@@ -33,6 +34,8 @@ class JumpRegimeStrategy(Strategy):
         self.bull_state: int | None = None
         self.fit_month: tuple[int, int] | None = None
         self.fits: list[dict] = []
+        self._rate: pd.Series | None = None
+        self._rate_loaded = False
 
     # -- model -------------------------------------------------------------------------------------
     def _returns(self, snapshot: MarketSnapshot, sessions: int) -> pd.Series:
@@ -54,8 +57,11 @@ class JumpRegimeStrategy(Strategy):
         r, f = self._features(snapshot, rc.train_sessions)
         if len(f) < 0.9 * rc.train_sessions:
             return False
+        penalty, cv_info = rc.jump_penalty, {}
+        if rc.cv:
+            penalty, cv_info = self._cross_validate(snapshot)
         scaler = Standardiser.fit(f)
-        model = JumpModel(rc.n_states, rc.jump_penalty, rc.n_init, seed=rc.seed).fit(scaler.transform(f))
+        model = JumpModel(rc.n_states, penalty, rc.n_init, seed=rc.seed).fit(scaler.transform(f))
         rr = r.reindex(f.index).to_numpy()
         means = [rr[model.train_states == k].mean() if (model.train_states == k).any() else -np.inf
                  for k in range(rc.n_states)]
@@ -69,9 +75,22 @@ class JumpRegimeStrategy(Strategy):
             "bear_mean_ann": float(rr[~bull].mean() * 252) if (~bull).any() else np.nan,
             "bull_vol_ann": float(rr[bull].std() * np.sqrt(252)) if bull.sum() > 1 else np.nan,
             "bear_vol_ann": float(rr[~bull].std() * np.sqrt(252)) if (~bull).sum() > 1 else np.nan,
-            "objective": model.objective})
+            "objective": model.objective, "penalty": penalty, **cv_info})
         self._on_fit()
         return True
+
+    def _cross_validate(self, snapshot: MarketSnapshot) -> tuple[float, dict]:
+        """v2: lambda by purged blocked CV on the training window (docs/preregistration_v2.md)."""
+        rc = self.rc
+        if not self._rate_loaded:
+            self._rate, self._rate_loaded = load_rate(rc.cv_rate_file), True
+        r, f = self._features(snapshot, rc.train_sessions + rc.inference_sessions - 1)
+        n = min(rc.train_sessions, len(f))
+        choice = choose_penalty_cached(f, r, self._rate, rc, n, snapshot.as_of)
+        means = choice.mean_scores
+        info = {"cv_best": choice.best, "cv_overruled": choice.overruled, "cv_margin": choice.margin,
+                "cv_se": choice.se, **{f"cv_score_{lam:g}": means[lam] for lam in rc.cv_penalties}}
+        return float(choice.chosen), info
 
     def _on_fit(self) -> None:
         """Hook for subclasses (the null uses it to learn the switching rates)."""
