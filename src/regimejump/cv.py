@@ -20,6 +20,7 @@ The default lambda is kept unless another beats it by more than one paired stand
 from __future__ import annotations
 
 import hashlib
+import os
 import pickle
 from pathlib import Path
 
@@ -91,7 +92,9 @@ def choose_penalty_cached(feats: pd.DataFrame, r_log: pd.Series, rate_annual: pd
         return pickle.loads(path.read_bytes())
     choice = choose_penalty(feats, r_log, rate_annual, rc, n_window)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(pickle.dumps(choice))
+    tmp = path.with_suffix(f".{os.getpid()}.tmp")         # atomic: parallel runs may share the cache
+    tmp.write_bytes(pickle.dumps(choice))
+    os.replace(tmp, path)
     return choice
 
 
